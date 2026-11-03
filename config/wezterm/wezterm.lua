@@ -7,6 +7,7 @@ local config = wezterm.config_builder()
 -- set this to true to enable fancy background
 local fancy = false
 
+config.front_end = "WebGpu"
 config.macos_window_background_blur = 30
 config.enable_tab_bar = false
 config.window_decorations = "TITLE | RESIZE"
