@@ -39,4 +39,4 @@ source "$HOME/.aipack-base/bin/aip-env"
 . "$HOME/.vite-plus/env"
 
 # Claude Code
-export CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1
+# export CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1

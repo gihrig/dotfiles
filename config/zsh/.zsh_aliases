@@ -21,8 +21,8 @@ alias lpath='echo $PATH | tr ":" "\n"' # list the PATH separated by new lines
 
 # Applications
 alias ios='open -a /Applications/Xcode.app/Contents/Developer/Applications/Simulator.app'
-alias claude="claude --model claude-opus-5-5 --effort medium"
-alias claude-max="claude --model claude-opus-5-5 --effort high"
+# alias claude="claude --model claude-opus-5-5 --effort medium"
+# alias claude-max="claude --model claude-opus-5-5 --effort high"
 
 # Hide/show all desktop icons (useful when presenting)
 alias hidedesktop="defaults write com.apple.finder CreateDesktop -bool false && killall Finder"

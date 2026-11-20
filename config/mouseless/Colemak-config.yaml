@@ -1,4 +1,4 @@
-app_version: 1.1.0-preview.1
+app_version: 1.1.0
 behavior_configs:
 - base_move_speed: 5.0
   base_wheel_speed: 16.0
@@ -11,6 +11,7 @@ behavior_configs:
   initial_action_location: system_cursor
   initial_overlay_monitor: last_used
   label_chars: ARSTGMNEIO
+  label_menu_bar: true
   modifier_tap_mask_key: auto
   mouse_value_cycle_behavior: once
   move_duration_ms: 100
@@ -469,7 +470,7 @@ style_configs:
   - 0.84
   - 0.04
   - 0.95
-  label_font_size: 12
+  label_font_size: 16
   label_text_rgba:
   - 0.0
   - 0.0
