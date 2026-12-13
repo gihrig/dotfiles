@@ -151,6 +151,7 @@
     features = unobtrusive-line-numbers decorations
     whitespace-error-style = 22 reverse
     syntax-theme = base16-256
+    tabs = 2
 [delta "unobtrusive-line-numbers"]
     line-numbers = true
     # line-numbers-minus-style = "#444444"

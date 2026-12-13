@@ -133,6 +133,10 @@ export LESS_TERMCAP_ue=$(tput rmul; tput sgr0)
 export LESS_TERMCAP_mr=$(tput rev)
 export LESS_TERMCAP_mh=$(tput dim)
 
+# show a tab as 2 columns: terminal tab stops (cat, ls) and less (-R keeps colors)
+[[ -t 1 ]] && tabs -2
+export LESS="-R -x2"
+
 # prefer zoxide over z.sh
 if [[ -x "$(command -v zoxide)" ]]; then
     eval "$(zoxide init zsh --hook pwd)"
