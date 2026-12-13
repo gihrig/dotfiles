@@ -21,6 +21,7 @@ linkables=(
   # "zsh/.zsh_aliases"
   # "zsh/.zsh_functions"
   # "zsh/.zsh_prompt"
+  # "nano/.nanorc"
 )
 
 # Configuration home

@@ -53,6 +53,7 @@ brew "llvm" # Next-gen compiler infrastructure
 brew "macchina" # pretty system info
 brew "make" # Utility for directing compilation
 # brew "mysql" # Open source relational DBMS >>> Manual install - Multi-user Does Not Play Well with Hombrew
+brew "nano" # GNU nano reads ~/.nanorc. macOS provided pico does not
 brew "node" # Node.js runtime
 brew "noti" # utility to display notifications from scripts
 ### brew "neovim" # A better vim
