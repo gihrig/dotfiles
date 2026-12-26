@@ -174,3 +174,7 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # Vite+ bin (https://viteplus.dev)
 . "$HOME/.vite-plus/env"
+
+# Show the cursor again if a program exited without restoring it.
+_show_cursor() { [[ -t 1 ]] && printf '\e[?25h' }
+precmd_functions=(${precmd_functions:#_show_cursor} _show_cursor)
