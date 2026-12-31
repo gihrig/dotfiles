@@ -28,8 +28,81 @@ alias ios='open -a /Applications/Xcode.app/Contents/Developer/Applications/Simul
 alias hidedesktop="defaults write com.apple.finder CreateDesktop -bool false && killall Finder"
 alias showdesktop="defaults write com.apple.finder CreateDesktop -bool true && killall Finder"
 
-# Recursively delete `.DS_Store` files
-alias cleanup="find . -name '*.DS_Store' -type f -ls -delete"
+# Recursively delete `.DS_Store` files, `target` and `node_modules` folders
+#alias cleanup="find . -name '*.DS_Store' -type f -ls -delete"
+unalias cleanup 2>/dev/null
+
+function cleanup {
+  local usage="Usage: cleanup <type> [delete]
+  Types: build checkout coverage dist ds-store next node-modules output
+         svelte-kit target tools
+  Without 'delete', lists the matches under the current directory.
+  With 'delete', permanently removes them. Skips a .checkout that is in use.
+  build, coverage, dist, next, output, svelte-kit and tools match only folders
+  that git ignores, and not those inside node_modules or target."
+  local -a match names
+
+  case "$1" in
+    '')                    print -r -- "$usage"; return 0 ;;
+    build|coverage|dist)   names=(-name "$1") ;;
+    next|svelte-kit|tools) names=(-name ".$1") ;;
+    output)                names=('(' -name output -o -name .output ')') ;;
+    checkout)     match=(-type d -name .checkout -exec test -d '{}/main/.git' ';' -prune) ;;
+    ds-store)     match=(-type f -name '*.DS_Store') ;;
+    node-modules) match=(-type d -name node_modules -prune) ;;
+    target)       match=(-type d -name target -exec test -f '{}/CACHEDIR.TAG' ';' -prune) ;;
+    *)            print -ru2 -- "cleanup: unknown type '$1'"$'\n'"$usage"; return 1 ;;
+  esac
+
+  if (( $# > 2 )) || [[ -n "$2" && "$2" != delete ]]; then
+    print -ru2 -- "cleanup: unexpected argument"$'\n'"$usage"
+    return 1
+  fi
+
+  # The sh test is true if git ignores the folder and no file in it is committed.
+  if (( $#names )); then
+    match=(-type d '(' -name node_modules -o -name target -o -name .git ')' -prune
+      -o -type d "${names[@]}" -execdir sh -c
+      'git check-ignore -q "$1" 2>/dev/null && [ -z "$(git ls-files -- "$1")" ]'
+      sh '{}' ';' -prune)
+  fi
+
+  if [[ "$2" != delete ]]; then
+    command find . "${match[@]}" -print
+    return
+  fi
+
+  # A subshell: its end closes the lock files, which releases the locks.
+  (
+    here="${PWD:A}/"
+    outer=""
+    [[ "$here" == */.checkout/* ]] && outer="${here%%/.checkout/*}/.checkout"
+    dirs=("$outer" "${(@f)$(command find . -type d \
+      '(' -name node_modules -o -name target ')' -prune \
+      -o -type d -name .checkout -prune -print)}")
+    skip=()
+
+    for dir in ${dirs:#}; do
+      fds=()
+      # Reverse name order: scheduled.lock comes before mutation.lock.
+      for lock in "$dir"/*.lock(N.On); do
+        exec {fd}>>"$lock" && fds+=($fd) && lockf -s -t 0 $fd && continue
+        # In use: release the locks of this folder, then skip it.
+        for fd in $fds; do exec {fd}>&-; done
+        print -ru2 -- "cleanup: skipped $dir: a run is in progress."
+        [[ "$dir" == "$outer" ]] && exit 1
+        skip+=(-path "${(b)dir}" -prune -o)
+        break
+      done
+    done
+
+    # Remove main/ first: the lock files must exist until it is gone.
+    [[ "$1" == checkout ]] && match+=(-exec rm -rf '{}/main' ';')
+
+    command find . "${skip[@]}" "${match[@]}" -print -exec rm -rf '{}' +
+  )
+}
+
 # remove broken symlinks
 alias clsym="find -L . -name . -o -type d -prune -o -type l -exec rm {} +"
 
@@ -77,6 +150,7 @@ alias load='~/.config/iczScripts/iczLoad.sh'
 alias nginxctl='~/.config/iczScripts/iczNginx.sh'
 alias gitrev='~/.config/iczScripts/gitrev.sh'
 alias chkcollection='~/.config/iczScripts/iczChkCollection.sh'
+alias proj-check='~/.config/arkScripts/proj-check.sh'
 
 alias ejectall='~/ejectall.sh'
 alias stack='./stack.sh'
