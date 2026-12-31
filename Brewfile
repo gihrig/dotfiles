@@ -15,6 +15,7 @@ elsif OS.linux?
 end
 
 tap "homebrew/bundle"
+tap domt4/autoupdate
 
 # Utilities
 cask "appcleaner"

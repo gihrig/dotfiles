@@ -221,6 +221,10 @@ setup_homebrew() {
   # install brew dependencies from Brewfile
   brew bundle
 
+  # configure brew updates
+  brew trust --command domt4/autoupdate/autoupdate
+  brew autoupdate start 07:00 --upgrade --formula
+
   # install fzf
   echo
   info "Installing fzf"
